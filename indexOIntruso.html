@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mundo Root - Movimentação</title>
+    <style>
+        /* CSS: Define o visual e o cenário */
+        body {
+            margin: 0;
+            overflow: hidden; /* Esconde barras de rolagem padrão */
+            background-color: #1a1a1a; /* Cor de fundo escura (caverna) */
+            font-family: sans-serif;
+        }
+
+        #cenario {
+            position: relative;
+            width: 2000px; /* Um mapa grande para a câmera percorrer */
+            height: 2000px;
+            background-image: radial-gradient(#333 10%, transparent 10%);
+            background-size: 50px 50px; /* Chão texturizado */
+        }
+
+        #player {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background-color: #d4af37; /* Cor dourada medieval */
+            border: 3px solid #5c4033;
+            border-radius: 8px;
+            top: 500px;
+            left: 500px;
+            transition: transform 0.1s linear;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #5c4033;
+        }
+
+        .instrucoes {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="instrucoes">Use as setas do teclado para mover o personagem</div>
+
+    <div id="cenario">
+        <div id="player">ID</div>
+    </div>
+
+    <script>
+        // JavaScript: Lógica de movimento e câmera
+        const player = document.getElementById('player');
+        const speed = 15; // Velocidade do movimento
+        
+        // Posição inicial
+        let posX = 500;
+        let posY = 500;
+
+        window.addEventListener('keydown', (event) => {
+            // Identifica a tecla pressionada
+            switch (event.key) {
+                case 'ArrowUp':
+                    posY -= speed;
+                    break;
+                case 'ArrowDown':
+                    posY += speed;
+                    break;
+                case 'ArrowLeft':
+                    posX -= speed;
+                    break;
+                case 'ArrowRight':
+                    posX += speed;
+                    break;
+            }
+
+            // Aplica a nova posição ao personagem
+            player.style.left = posX + 'px';
+            player.style.top = posY + 'px';
+
+            // COMANDO DA CÂMERA: 
+            // Faz o navegador rolar suavemente para manter o player no centro
+            player.scrollIntoView({
+                behavior: 'smooth', // Suaviza o movimento da câmera
+                block: 'center',    // Centraliza verticalmente
+                inline: 'center'    // Centraliza horizontalmente
+            });
+        });
+    </script>
+</body>
+</html>
